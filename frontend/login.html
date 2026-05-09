@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -175,11 +176,21 @@ function signup(){
 
 function login(){
 
-    const email = document.getElementById("email").value;
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value.trim();
 
-    if(email === "admin@gmail.com"){
+    // Empty validation
+    if(email === "" || password === ""){
+        alert("Please enter email and password");
+        return;
+    }
+
+    // Admin Login
+    if(email === "admin@gmail.com" && password === "admin123"){
         window.location.href = "admin.html";
     }
+
+    // User Login
     else{
         window.location.href = "user.html";
     }
