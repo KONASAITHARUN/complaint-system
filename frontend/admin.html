@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Admin Dashboard</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px;
+            font-size: 38px;
+            font-weight: bold;
+        }
+
+        .logout {
+            background: red;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .cards {
+            width: 90%;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .card {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 30px;
+            border-radius: 18px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .card h2 {
+            font-size: 42px;
+            margin: 0;
+        }
+
+        .card p {
+            font-size: 22px;
+        }
+
+        .table-container {
+            width: 90%;
+            margin: 35px auto;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 25px;
+            border-radius: 18px;
+            backdrop-filter: blur(10px);
+        }
+
+        .table-container h3 {
+            margin-top: 0;
+            font-size: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            font-size: 20px;
+            padding: 15px;
+        }
+
+        td {
+            padding: 15px;
+            text-align: center;
+            font-size: 18px;
+        }
+
+        .resolve-btn {
+            background: green;
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .pending {
+            color: orange;
+            font-weight: bold;
+        }
+
+        .resolved {
+            color: lightgreen;
+            font-weight: bold;
+        }
+
+        .charts-grid {
+            width: 90%;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 80px;
+        }
+
+        .chart-box {
+            background: rgba(0, 0, 0, 0.35);
+            padding: 25px;
+            border-radius: 18px;
+        }
+
+        .chart-box h3 {
+            margin-top: 0;
+            font-size: 28px;
+        }
+
+        .news {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: black;
+            color: white;
+            padding: 12px;
+            overflow: hidden;
+        }
+
+        .news-text {
+            white-space: nowrap;
+            animation: move 15s linear infinite;
+            font-size: 20px;
+        }
+
+        @keyframes move {
+            from {
+                transform: translateX(100%);
+            }
+
+            to {
+                transform: translateX(-100%);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <div>Admin Dashboard</div>
+
+        <button class="logout" onclick="logout()">
+            Logout
+        </button>
+    </div>
+
+
+    <div class="cards">
+
+        <div class="card">
+            <h2 id="total">0</h2>
+            <p>Total</p>
+        </div>
+
+        <div class="card">
+            <h2 id="pending">0</h2>
+            <p>Pending</p>
+        </div>
+
+        <div class="card">
+            <h2 id="resolved">0</h2>
+            <p>Resolved</p>
+        </div>
+
+    </div>
+
+
+
+    <div class="table-container">
+
+        <h3>Complaints</h3>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Text</th>
+                    <th>Category</th>
+                    <th>Location</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="tableBody"></tbody>
+
+        </table>
+
+    </div>
+
+
+
+    <div class="charts-grid">
+
+        <div class="chart-box">
+            <h3>📊 Distribution</h3>
+            <canvas id="donutChart"></canvas>
+        </div>
+
+        <div class="chart-box">
+            <h3>📈 Trends</h3>
+            <canvas id="lineChart"></canvas>
+        </div>
+
+    </div>
+
+
+
+    <div class="news">
+        <div class="news-text">
+            🚨 Road issues | 💧 Water leakage | ⚡ Power failures | 🚧 Infrastructure updates
+        </div>
+    </div>
+
+
+
+    <script type="module">
+
+        import { initializeApp }
+            from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+        import {
+            getFirestore,
+            collection,
+            getDocs,
+            doc,
+            updateDoc
+        }
+            from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCkjDD45KmfUKyuxPUYx32z9mhNkL17joM",
+  authDomain: "complaint-system-a2a1e.firebaseapp.com",
+  projectId: "complaint-system-a2a1e",
+  storageBucket: "complaint-system-a2a1e.firebasestorage.app",
+  messagingSenderId: "303496518552",
+  appId: "1:303496518552:web:455449863675de862c29ed",
+  measurementId: "G-TQ3FCM1KSZ"
+};
+
+
+
+        const app = initializeApp(firebaseConfig);
+
+        const db = getFirestore(app);
+
+
+
+        let donutChart;
+        let lineChart;
+
+
+
+        async function loadComplaints() {
+
+            const snapshot = await getDocs(
+                collection(db, "complaints")
+            );
+
+            let total = 0;
+            let pending = 0;
+            let resolved = 0;
+
+            const table = document.getElementById("tableBody");
+
+            table.innerHTML = "";
+
+            const categoryCount = {};
+
+
+
+            snapshot.forEach((docSnap) => {
+
+                const c = docSnap.data();
+
+                total++;
+
+                if (c.status === "pending") {
+                    pending++;
+                }
+                else {
+                    resolved++;
+                }
+
+
+
+                categoryCount[c.category] =
+                    (categoryCount[c.category] || 0) + 1;
+
+
+
+                table.innerHTML += `
+
+                <tr>
+
+                    <td>${c.text}</td>
+
+                    <td>${c.category}</td>
+
+                    <td>${c.location}</td>
+
+                    <td>${c.priority}</td>
+
+                    <td class="${c.status}">
+                        ${c.status}
+                    </td>
+
+                    <td>
+
+                        ${c.status === "pending"
+
+                        ? `<button class="resolve-btn"
+                                onclick="resolveComplaint('${docSnap.id}')">
+                                Resolve
+                           </button>`
+
+                        : "✔"}
+
+                    </td>
+
+                </tr>
+
+                `;
+            });
+
+
+
+            document.getElementById("total").innerText = total;
+
+            document.getElementById("pending").innerText = pending;
+
+            document.getElementById("resolved").innerText = resolved;
+
+
+
+            updateCharts(categoryCount);
+        }
+
+
+
+        window.resolveComplaint = async function (id) {
+
+            const ref = doc(db, "complaints", id);
+
+            await updateDoc(ref, {
+                status: "resolved"
+            });
+
+            loadComplaints();
+        };
+
+
+
+        function updateCharts(data) {
+
+            const labels = Object.keys(data);
+
+            const values = Object.values(data);
+
+
+
+            if (donutChart) donutChart.destroy();
+
+            if (lineChart) lineChart.destroy();
+
+
+
+            donutChart = new Chart(
+
+                document.getElementById("donutChart"),
+
+                {
+                    type: "doughnut",
+
+                    data: {
+
+                        labels,
+
+                        datasets: [{
+
+                            data: values,
+
+                            backgroundColor: [
+                                "#ff6b6b",
+                                "#4ecdc4",
+                                "#ffd93d",
+                                "#1a73e8",
+                                "#9b59b6"
+                            ]
+                        }]
+                    }
+                }
+            );
+
+
+
+            lineChart = new Chart(
+
+                document.getElementById("lineChart"),
+
+                {
+                    type: "line",
+
+                    data: {
+
+                        labels,
+
+                        datasets: [{
+
+                            data: values,
+
+                            borderColor: "#00c6ff",
+
+                            fill: true
+                        }]
+                    }
+                }
+            );
+        }
+
+
+
+        window.logout = function () {
+
+            window.location.href = "/";
+        };
+
+
+
+        loadComplaints();
+
+    </script>
+
+</body>
+
+</html>

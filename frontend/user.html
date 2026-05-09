@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Complaint System</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: white;
+}
+
+/* HEADER */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.logout {
+    background: #ef4444;
+    border: none;
+    padding: 6px 14px;
+    font-size: 14px;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+}
+
+/* FORM */
+.container {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+.form-box {
+    background: rgba(255,255,255,0.08);
+    padding: 30px;
+    border-radius: 15px;
+    width: 350px;
+    text-align: center;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+}
+
+button.submit {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(90deg,#06b6d4,#3b82f6);
+    border: none;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* IMAGES */
+.images {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 40px;
+}
+
+.images img {
+    width: 280px;
+    height: 180px;
+    border-radius: 15px;
+    object-fit: cover;
+}
+
+/* ABOUT */
+.about {
+    width: 80%;
+    margin: auto;
+    background: rgba(255,255,255,0.08);
+    padding: 25px;
+    border-radius: 15px;
+}
+
+/* STEPS */
+.steps {
+    width: 80%;
+    margin: 40px auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.step {
+    background: rgba(255,255,255,0.08);
+    padding: 20px;
+    border-radius: 12px;
+}
+
+/* SUCCESS POPUP */
+.popup {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: green;
+    padding: 12px 20px;
+    border-radius: 8px;
+    display: none;
+}
+
+/* NEWS */
+.news {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background: black;
+    padding: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.news span {
+    display: inline-block;
+    padding-left: 100%;
+    animation: scroll 15s linear infinite;
+}
+
+@keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-100%); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <div>Complaint System</div>
+    <button class="logout" onclick="logout()">Logout</button>
+</div>
+
+<div class="container">
+    <div class="form-box">
+        <h2>Raise Complaint</h2>
+        <input id="text" placeholder="Enter complaint">
+        <input id="category" placeholder="Enter category (road, water, electricity)">
+        <input id="location" placeholder="Location">
+        <button class="submit" onclick="submitComplaint()">Submit</button>
+    </div>
+</div>
+
+<div class="images">
+<img src="images/road.jpg">
+<img src="images/water.jpg">
+<img src="images/electric.jpg"
+     alt="Electricity Issue"
+     style="width: 300px; height: 180px; object-fit: cover; border-radius: 15px;">
+</div>
+
+<div class="about">
+    <h2>About This System</h2>
+
+    <p>
+        This AI-Based Complaint Management System is a smart digital platform created to help citizens report and track public issues in an easy, fast, and efficient way. Many people face daily problems such as potholes on roads, water leakage, drainage blockages, electricity failures, broken street lights, garbage overflow, traffic-related issues, and damaged public infrastructure. In many situations, these complaints are not reported properly or take a long time to reach the concerned authorities.
+    </p>
+
+    <p>
+        This system solves that problem by providing a centralized online platform where users can raise complaints from anywhere. Citizens only need to enter the complaint description, category, and location details. The complaint is then stored securely in the database and becomes visible to the administration dashboard instantly.
+    </p>
+
+    <p>
+        One of the key features of this project is the use of Artificial Intelligence based priority analysis. The system intelligently analyzes the complaint content and category to determine how serious the issue is. Complaints related to accidents, severe road damage, electricity breakdowns, or emergency situations are automatically assigned higher priority levels so that authorities can take faster action.
+    </p>
+
+    <p>
+        The platform is designed to improve communication between citizens and government authorities. Instead of visiting offices physically or making multiple calls, users can directly submit issues online in a structured format. This reduces paperwork, saves time, improves transparency, and helps authorities organize complaints more effectively.
+    </p>
+
+    <p>
+        The Admin Dashboard provides complete control over complaint management. Administrators can view all complaints in real time, monitor pending and resolved issues, update complaint statuses, and analyze complaint trends using interactive graphs and analytics. The dashboard also helps identify which categories of issues are occurring more frequently in specific locations.
+    </p>
+
+    <p>
+        The system also includes live update sections, dynamic complaint tracking, modern responsive UI design, and real-time data handling using Firebase Firestore. Since the data updates instantly, both users and administrators can access the latest complaint information without refreshing the system repeatedly.
+    </p>
+
+    <p>
+        This project demonstrates how modern web technologies, cloud databases, and AI-based logic can be combined to build smarter public service solutions. The objective of this platform is not only to simplify complaint registration but also to improve response efficiency, increase accountability, and support the development of smarter and safer cities.
+    </p>
+
+    <p>
+        By using this system, authorities can better understand public problems, prioritize critical situations, and ensure faster resolution of complaints. Citizens also benefit from a transparent and easy-to-use platform where their voices and concerns can be addressed more effectively.
+    </p>
+</div>
+
+<div class="steps">
+
+    <div class="step">
+        <h3>📝 Step 1 — Describe the Problem Clearly</h3>
+        <p>
+            Enter a clear and detailed description of the issue you are facing. 
+            Mention important details such as what the problem is, nearby landmarks, or how serious the issue is.
+        </p>
+
+        <p>
+            Example: “Large potholes near Government School causing traffic and accidents.”
+        </p>
+    </div>
+
+    <div class="step">
+        <h3>📂 Step 2 — Select Complaint Category</h3>
+        <p>
+            Enter the category related to your complaint so the system can identify the department responsible for resolving the issue.
+        </p>
+
+        <p>
+            Supported categories include:
+            <b>Road</b>, <b>Water</b>, <b>Electricity</b>, <b>Drainage</b>, and other public infrastructure issues.
+        </p>
+    </div>
+
+    <div class="step">
+        <h3>📍 Step 3 — Provide Accurate Location</h3>
+        <p>
+            Enter the exact location where the issue is occurring. 
+            Accurate location details help authorities identify and resolve the problem faster.
+        </p>
+
+        <p>
+            Example: “Near RTC Complex, Vizag” or “Road beside Sai Hospital”.
+        </p>
+    </div>
+
+    <div class="step">
+        <h3>🤖 Step 4 — AI Priority Analysis</h3>
+        <p>
+            Once submitted, the system automatically analyzes your complaint using AI-based logic and assigns a priority level depending on the severity of the issue.
+        </p>
+
+        <p>
+            Serious complaints such as accidents, power failures, or major road damage receive higher priority for faster action.
+        </p>
+    </div>
+
+    <div class="step">
+        <h3>📊 Step 5 — Complaint Monitoring</h3>
+        <p>
+            The complaint becomes visible in the Admin Dashboard where authorities can monitor all submitted issues in real time.
+        </p>
+
+        <p>
+            Administrators can track pending complaints, analyze complaint trends, and manage resolutions efficiently.
+        </p>
+    </div>
+
+    <div class="step">
+        <h3>✅ Step 6 — Issue Resolution</h3>
+        <p>
+            After reviewing the complaint, authorities take necessary action and update the complaint status as resolved once the issue has been fixed.
+        </p>
+
+        <p>
+            This ensures better transparency, accountability, and faster public service management.
+        </p>
+    </div>
+
+</div>
+
+<div id="popup" class="popup">
+    ✅ Complaint Submitted Successfully!
+</div>
+
+<div class="news">
+    <span>Road issues | Water leakage | Power failures | Infrastructure updates</span>
+</div>
+
+
+<script>
+function logout(){
+    window.location.href = "/";
+}
+
+function submitComplaint(){
+    let text = document.getElementById("text").value;
+    let category = document.getElementById("category").value;
+    let location = document.getElementById("location").value;
+
+    if(!text || !category || !location){
+        alert("Please fill all fields");
+        return;
+    }
+
+    fetch("http://localhost:3000/complaint", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text, category, location })
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("popup").style.display = "block";
+
+        setTimeout(() => {
+            document.getElementById("popup").style.display = "none";
+        }, 2000);
+
+        document.getElementById("text").value = "";
+        document.getElementById("category").value = "";
+        document.getElementById("location").value = "";
+    })
+    .catch(() => {
+        alert("Error submitting complaint");
+    });
+}
+</script>
+
+</body>
+</html>
