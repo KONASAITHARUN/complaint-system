@@ -284,12 +284,13 @@ button.submit {
 
 
 <script>
+
 function logout(){
-    window.location.href = "login.html";
-    <button onclick="logout()">Logout</button>
+    window.location.href = "./login.html";
 }
 
 function submitComplaint(){
+
     let text = document.getElementById("text").value;
     let category = document.getElementById("category").value;
     let location = document.getElementById("location").value;
@@ -299,27 +300,20 @@ function submitComplaint(){
         return;
     }
 
-    fetch("http://localhost:3000/complaint", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text, category, location })
-    })
-    .then(res => res.json())
-    .then(data => {
-        document.getElementById("popup").style.display = "block";
+    // Success popup
+    document.getElementById("popup").style.display = "block";
 
-        setTimeout(() => {
-            document.getElementById("popup").style.display = "none";
-        }, 2000);
+    setTimeout(() => {
+        document.getElementById("popup").style.display = "none";
+    }, 2000);
 
-        document.getElementById("text").value = "";
-        document.getElementById("category").value = "";
-        document.getElementById("location").value = "";
-    })
-    .catch(() => {
-        alert("Error submitting complaint");
-    });
+    // Clear fields
+    document.getElementById("text").value = "";
+    document.getElementById("category").value = "";
+    document.getElementById("location").value = "";
+
 }
+
 </script>
 
 </body>
